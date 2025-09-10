@@ -1,0 +1,91 @@
+{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
+{\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
+\widowctrl\hyphauto
+
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel0 \b \fs36 Streamlined Transfer Intermediate Image Format (STIIF)\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\b STIIF} (Streamlined Transfer Intermediate Image Format) is a versatile and efficient image format designed for high-performance applications. It supports a wide range of image types, including HDR (High Dynamic Range) and LDR (Low Dynamic Range) images, with various bit depths and channel counts. STIIF is optimized for fast loading and transferring of image data, making it ideal for GPU processing and other performance-critical tasks.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 Features\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Flexible Format Support}: STIIF can handle any bit depth and channel count, accommodating both simple and complex image types.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b High Performance}: No compression means images can be directly loaded into memory, allowing for quick access and fast rendering.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Versatile Usage}: Supports HDR and LDR images, with dedicated functions for handling floating-point HDR data.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b OpenGL Integration}: Easy integration with OpenGL using utility functions to convert STIIF formats to OpenGL formats.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Inline or DLL Usage}: Use STIIF as an inline library or as a DLL for maximum flexibility.\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 Getting Started\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Prerequisites\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab C++17 or later\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab Premake 5 or later\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Installation\par}
+{\pard \ql \f0 \sa180 \li360 \fi-360 1.\tx360\tab Clone the repository:\par}
+{\pard \ql \f0 \sa180 \li360 \fi0 \f1 git clone https://github.com/stulu08/stiif.git\par}
+{\pard \ql \f0 \sa180 \li360 \fi-360 2.\tx360\tab Generate the project files using Premake:\par}
+{\pard \ql \f0 \sa180 \li360 \fi0 \f1 premake5 vs2022\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Configuration Options\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 STIIF provides several configuration options to customize its behavior depending on your project\u8217's needs. These options can be set by defining specific macros before including the STIIF headers.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Here\u8217's an overview of the available options from {\f1 stiif/core.h}:\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \f1 #pragma once\line
+\line
+// When using STIIF_INLINE, no linking or building is required.\line
+#define STIIF_INLINE\line
+\line
+// Define custom assert handling\line
+#define STIIF_ASSERT(expr, msg) custom_assert(expr, msg)\line
+\line
+// Define if stb_image is already linked and linking erros occure\line
+#define STIIF_NO_BUILD_STBI\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Usage\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel3 \b \fs24 Loading an Image\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 You can easily load an image using the {\f1 stiif::read_image} function:\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \f1 #include <stiif/stiif.h>\line
+\line
+stiif::image* img;\line
+img = stiif::read_image("filename.stiif");\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel3 \b \fs24 Saving an Image\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 To save an image in STIIF format, use the {\f1 stiif::write_image} function:\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \f1 #include <stiif/stiif.h>\line
+\line
+stiif::write_image(img, "output_filename.stiif");\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel3 \b \fs24 Converting from Other Formats\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 STIIF provides functions to convert images from other formats:\par}
+{\pard \ql \f0 \sa180 \li360 \fi-360 \bullet \tx360\tab For standard LDR images:\par}
+{\pard \ql \f0 \sa180 \li360 \fi0 \f1 img = stiif::convert("image.png");\par}
+{\pard \ql \f0 \sa180 \li360 \fi-360 \bullet \tx360\tab For floating-point HDR images:\par}
+{\pard \ql \f0 \sa180 \li360 \fi0 \f1 img = stiif::convertf("image.hdr");\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel3 \b \fs24 Accessing a Pixel\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 You can access a specific pixel in the image using the {\f1 stiif::get_pixel} function. The pixel will be returned in the correct format based on the image type:\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \f1 auto pixel = stiif::get_pixel(img, x, y);\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 OpenGL Integration\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 STIIF supports easy integration with OpenGL through utility functions. These functions help you convert {\f1 stiif::pixel_format} to the corresponding OpenGL formats:\par}
+{\pard \ql \f0 \sa180 \li360 \fi-360 \bullet \tx360\tab {\b Get OpenGL Data Format}:\par}
+{\pard \ql \f0 \sa180 \li360 \fi0 \f1 #include <stiif/extra/gl_conversion.h>\line
+\line
+GLenum format = gl_data_format(stiif_format);\par}
+{\pard \ql \f0 \sa180 \li360 \fi-360 \bullet \tx360\tab {\b Get OpenGL Internal Format}:\par}
+{\pard \ql \f0 \sa180 \li360 \fi0 \f1 GLenum internalFormat = gl_internal_format(stiif_format);\par}
+{\pard \ql \f0 \sa180 \li360 \fi-360 \bullet \tx360\tab {\b Get OpenGL Data Type}:\par}
+{\pard \ql \f0 \sa180 \li360 \fi0 \f1 GLenum dataType = gl_data_type(stiif_format);\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 File Structure\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The STIIF format is designed for simplicity and performance, with a straightforward file structure:\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \f1 [ Header (11 bytes) ]\line
+[ width (2 bytes) ] [ height (2 bytes) ]\line
+[ start offset (2 bytes) ] [ format (1 byte) ]\line
+\line
+[ image data ]\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Pixel Storage Format\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Pixels are stored in the following array structure:\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \f1 0 -> R\line
+1 -> G\line
+2 -> B\line
+3 -> A\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Supported Formats\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 STIIF supports every combination of:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Component Count}: 1, 2, 3, 4 components (e.g., R, RG, RGB, RGBA)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Bit Depth}: 8, 16, 32 bits per channel\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 This flexibility allows STIIF to handle a wide range of image types and qualities, from simple grayscale images to high-definition, high-dynamic-range color images.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 License\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 This project is licensed under the BSD 3-Clause License - see the {\field{\*\fldinst{HYPERLINK "LICENSE"}}{\fldrslt{\ul
+LICENSE
+}}}
+ file for details.\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 This README now includes the configuration options that can be customized when using the STIIF library, ensuring users are fully informed on how to adapt the library to their specific needs.\par}
+}
